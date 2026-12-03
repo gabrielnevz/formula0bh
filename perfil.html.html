@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Piloto | FORMULA 0 BH</title>
+    
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0A0A0A;
+            --card-bg: #141414;
+            --primary-red: #E50914;
+            --primary-red-hover: #B80710;
+            --secondary-dark: #1F1F1F;
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --bronze: #CD7F32;
+            --text-light: #F5F5F5;
+            --text-gray: #A0A0A0;
+            --border-color: #2A2A2A;
+            --badge-pole: #3498db;
+            --badge-vr: #9b59b6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 2px solid var(--primary-red);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-weight: 900; font-size: 1.3rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+        .logo span { color: var(--primary-red); }
+
+        .back-btn {
+            background-color: transparent;
+            border: 1px solid var(--primary-red);
+            color: var(--text-light);
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+        .back-btn:hover { background-color: var(--primary-red); color: #fff; }
+
+        .container { max-width: 950px; margin: 2rem auto; padding: 0 1.5rem; flex: 1; width: 100%; }
+
+        .profile-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary-red);
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            margin-bottom: 2rem;
+        }
+
+        .profile-pic-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-red);
+            overflow: hidden;
+            flex-shrink: 0;
+            background-color: var(--secondary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-pic { width: 100%; height: 100%; object-fit: cover; }
+        .profile-info h1 { font-size: 2.2rem; font-weight: 900; text-transform: uppercase; line-height: 1.2; }
+        
+        .info-badges {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+            flex-wrap: wrap;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .status-lider { background: rgba(255, 215, 0, 0.15); color: var(--gold); border: 1px solid var(--gold); }
+        .status-vice { background: rgba(192, 192, 192, 0.15); color: var(--silver); border: 1px solid var(--silver); }
+        .status-terceiro { background: rgba(205, 127, 50, 0.15); color: var(--bronze); border: 1px solid var(--bronze); }
+        .status-dns { background: rgba(229, 9, 20, 0.15); color: var(--primary-red); border: 1px solid var(--primary-red); }
+        .status-disputar { background: var(--secondary-dark); color: var(--text-gray); border: 1px solid var(--border-color); }
+
+        .age-badge {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255,255,255,0.05);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stats-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); 
+            gap: 1rem; 
+            margin-bottom: 2rem; 
+        }
+        .stat-box { 
+            background-color: var(--card-bg); 
+            border: 1px solid var(--border-color); 
+            border-radius: 6px; 
+            padding: 1.2rem; 
+            text-align: center; 
+        }
+        .stat-value { font-size: 1.8rem; font-weight: 900; color: var(--primary-red); }
+        .stat-label { font-size: 0.72rem; color: var(--text-gray); text-transform: uppercase; font-weight: 700; margin-top: 0.2rem; }
+
+        .section-subtitle { font-size: 1.3rem; font-weight: 900; text-transform: uppercase; margin-bottom: 1rem; }
+        .table-wrapper {
+            overflow-x: auto;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin-bottom: 2rem;
+        }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 1rem; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; }
+        th { background-color: var(--secondary-dark); color: var(--primary-red); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+
+        .extra-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.15rem 0.45rem;
+            border-radius: 3px;
+            margin-left: 0.4rem;
+        }
+        .badge-pole { background: rgba(52, 152, 219, 0.2); color: #3498db; border: 1px solid #3498db; }
+        .badge-vr { background: rgba(155, 89, 182, 0.2); color: #9b59b6; border: 1px solid #9b59b6; }
+
+        footer { text-align: center; padding: 1.5rem; background-color: #050505; color: var(--text-gray); font-size: 0.85rem; border-top: 1px solid var(--border-color); }
+
+        @media (max-width: 600px) {
+            .profile-card { flex-direction: column; text-align: center; gap: 1rem; }
+            .profile-info h1 { font-size: 1.6rem; }
+            .info-badges { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">FORMULA 0 <span>BH</span></a>
+        <a href="index.html" class="back-btn">← Voltar à Tabela</a>
+    </header>
+
+    <div class="container" id="perfil-container">
+        <div class="profile-card">
+            <div class="profile-pic-container">
+                <img id="piloto-foto" src="" alt="Piloto" class="profile-pic" onerror="this.src='https://via.placeholder.com/150/141414/E50914?text=F0+BH'">
+            </div>
+            <div class="profile-info">
+                <h1 id="piloto-nome">Carregando...</h1>
+                <div class="info-badges">
+                    <span id="piloto-status" class="status-badge status-disputar">A disputar</span>
+                    <span class="age-badge" id="piloto-idade" style="display: none;"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-value" id="piloto-pontos">0</div>
+                <div class="stat-label">Pontos</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="piloto-posicao">-</div>
+                <div class="stat-label">Posição Geral</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="piloto-vitorias">0</div>
+                <div class="stat-label">Vitórias</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="piloto-podios">0</div>
+                <div class="stat-label">Pódios</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="piloto-poles">0</div>
+                <div class="stat-label">⏱️ Poles</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="piloto-vr">0</div>
+                <div class="stat-label">⚡ Voltas Rápidas</div>
+            </div>
+        </div>
+
+        <h2 class="section-subtitle">Histórico de Etapas</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etapa</th>
+                        <th>Data</th>
+                        <th>Kartódromo</th>
+                        <th>Posição</th>
+                        <th>Pontos Conquistados</th>
+                    </tr>
+                </thead>
+                <tbody id="piloto-historico">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>FORMULA 0 BH &copy; 2026 — Perfil Oficial do Piloto</p>
+    </footer>
+
+    <script>
+        const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR8uHwMzcTHu8Ei0WQYBCK8Z-RFHn0owtJlf1dOamFs7lh1RfT3dgCEGFk1aPf17It_uXQc-VaBDvqw/pub?output=csv';
+        const params = new URLSearchParams(window.location.search);
+        const pilotoId = params.get('id');
+
+        const dadosPilotos = {
+            "marcello-mascarenhas": { apelido: 'Marcello "Maia" Mascarenhas', nascimento: '07/06/2004' },
+            "augusto-mesquita": { apelido: 'Augusto "Gutin" Mesquita', nascimento: '14/07/2003' },
+            "joao-rezende": { apelido: 'João Victor "Rezende"', nascimento: '31/12/2003' },
+            "gabriel-neves": { apelido: 'Gabriel "Neves"', nascimento: '01/03/2004' },
+            "luca-brito": { apelido: 'Luca "Cabrito" Brito', nascimento: '18/10/2003' },
+            "henrique-malvar": { apelido: 'Henrique "Malvar"', nascimento: '31/03/2004' },
+            "arthur-magalhaes": { apelido: 'Arthur "FELLA" Magalhães', nascimento: '08/10/2004' },
+            "davi-costa": { apelido: 'Davi Costa', nascimento: '14/06/2007' },
+            "felipe-alves": { apelido: 'Felipe "Felps" Fernandes', nascimento: '16/10/2003' },
+            "gabriel-tavares": { apelido: 'Gabriel "Tavares"', nascimento: '25/09/2003' },
+            "vitor-genelhu": { apelido: 'Vitor "Vitin" Genelhu', nascimento: '25/07/2003' },
+            "flavio-brandao": { apelido: 'Flávio "Flavin" Brandão', nascimento: '18/10/2003' },
+            "artur-anastacio": { apelido: 'Artur Santiago', nascimento: '05/03/2004' },
+            "ednilson-monteiro": { apelido: 'Ednilson "Ed do Fiesta" Monteiro', nascimento: '02/08/2003' },
+            "edson-monteiro": { apelido: 'Edson "Edinho" Monteiro', nascimento: '20/04/2006' },
+            "gabriel-lemos": { apelido: 'Gabriel Lemos', nascimento: '10/04/2004' }
+        };
+
+        function parseCSVLine(text) {
+            let p = '', c = false, r = [];
+            for (let i = 0; i < text.length; i++) {
+                let ch = text[i];
+                if (ch === '"') { c = !c; }
+                else if (ch === ',' && !c) { r.push(p); p = ''; }
+                else { p += ch; }
+            }
+            r.push(p);
+            return r.map(x => x.replace(/^"|"$/g, '').trim());
+        }
+
+        function extrairPosicao(val) {
+            if (!val || val === '-' || val.toLowerCase().includes('disputar')) return null;
+            const match = val.match(/\d+/);
+            return match ? parseInt(match[0], 10) : null;
+        }
+
+        function calcularIdade(dataString) {
+            if (!dataString) return '';
+            const parts = dataString.split('/');
+            const dataNasc = new Date(parts[2], parts[1] - 1, parts[0]);
+            const hoje = new Date();
+            let idade = hoje.getFullYear() - dataNasc.getFullYear();
+            const m = hoje.getMonth() - dataNasc.getMonth();
+            if (m < 0 || (m === 0 && hoje.getDate() < dataNasc.getDate())) {
+                idade--;
+            }
+            return idade;
+        }
+
+        function formatarHistoricoEtapa(posRaw, ptsRaw) {
+            if (!posRaw || posRaw === '-') return { pos: '-', pts: '0 pts' };
+            
+            const upper = posRaw.toUpperCase();
+            let badges = '';
+            if (upper.includes('POLE')) badges += '<span class="extra-badge badge-pole">⏱️ Pole (+1)</span>';
+            if (upper.includes('VR')) badges += '<span class="extra-badge badge-vr">⚡ VR (+1)</span>';
+
+            const num = extrairPosicao(posRaw);
+            const posTexto = num ? `${num}º Lugar` : posRaw;
+            return {
+                pos: `${posTexto} ${badges}`,
+                pts: `${ptsRaw || 0} pts`
+            };
+        }
+
+        async function carregarPerfil() {
+            try {
+                const response = await fetch(CSV_URL + '&_t=' + new Date().getTime());
+                const data = await response.text();
+                const lines = data.trim().split(/\r?\n/).filter(l => l.trim().length > 0);
+                
+                lines.shift();
+                
+                const pilotos = lines.map(line => {
+                    const row = parseCSVLine(line);
+
+                    const e1_raw = row[4] || '';
+                    const e2_raw = row[6] || '';
+                    const e3_raw = row[8] || '';
+
+                    const e1_num = extrairPosicao(e1_raw);
+                    const e2_num = extrairPosicao(e2_raw);
+                    const e3_num = extrairPosicao(e3_raw);
+
+                    const etapasConcluidas = [e1_num, e2_num, e3_num];
+                    const vitoriasCalculadas = etapasConcluidas.filter(p => p === 1).length;
+                    const podiosCalculados = etapasConcluidas.filter(p => p !== null && p >= 1 && p <= 3).length;
+
+                    const etapasTexto = [e1_raw.toUpperCase(), e2_raw.toUpperCase(), e3_raw.toUpperCase()];
+                    const poles = etapasTexto.filter(t => t.includes('POLE')).length;
+                    const vrs = etapasTexto.filter(t => t.includes('VR')).length;
+
+                    let ultimaEtapa = '';
+                    if (row[8] && row[8] !== '-') ultimaEtapa = e3_raw.toUpperCase();
+                    else if (row[6] && row[6] !== '-') ultimaEtapa = e2_raw.toUpperCase();
+                    else if (row[4] && row[4] !== '-') ultimaEtapa = e1_raw.toUpperCase();
+
+                    return {
+                        id: row[0] || '',
+                        nome: row[1] || '',
+                        foto: row[2] || '',
+                        e1_pos: e1_raw,
+                        e1_pts: row[5] || '0',
+                        e2_pos: e2_raw,
+                        e2_pts: row[7] || '0',
+                        e3_pos: e3_raw,
+                        e3_pts: row[9] || '0',
+                        vitorias: vitoriasCalculadas,
+                        podios: podiosCalculados,
+                        poles: poles,
+                        vr: vrs,
+                        pontos: parseFloat(row[12]) || 0,
+                        ultimaEtapa: ultimaEtapa
+                    };
+                });
+
+                pilotos.sort((a, b) => {
+                    if (b.pontos !== a.pontos) return b.pontos - a.pontos;
+                    if (b.vitorias !== a.vitorias) return b.vitorias - a.vitorias;
+                    if (b.podios !== a.podios) return b.podios - a.podios;
+                    return a.nome.localeCompare(b.nome);
+                });
+
+                const maxPontos = pilotos.reduce((max, p) => Math.max(max, p.pontos), 0);
+                const campeonatoIniciado = maxPontos > 0;
+
+                const indexGeral = pilotos.findIndex(p => p.id.toLowerCase() === (pilotoId || '').toLowerCase());
+                const piloto = pilotos[indexGeral];
+
+                if (!piloto) {
+                    document.getElementById('piloto-nome').innerText = "Piloto não encontrado";
+                    return;
+                }
+
+                const infoExtra = dadosPilotos[piloto.id.toLowerCase()] || {};
+                const nomePerfil = infoExtra.apelido || piloto.nome;
+
+                document.title = `${nomePerfil} | Perfil - FORMULA 0 BH`;
+                document.getElementById('piloto-nome').innerText = nomePerfil;
+                
+                const statusBadge = document.getElementById('piloto-status');
+                if (campeonatoIniciado) {
+                    if (piloto.ultimaEtapa.includes('DNS')) {
+                        statusBadge.className = 'status-badge status-dns';
+                        statusBadge.innerText = 'DNS';
+                    } else if (indexGeral === 0 && piloto.pontos > 0) {
+                        statusBadge.className = 'status-badge status-lider';
+                        statusBadge.innerText = '👑 Líder';
+                    } else if (indexGeral === 1 && piloto.pontos > 0) {
+                        statusBadge.className = 'status-badge status-vice';
+                        statusBadge.innerText = '🥈 Vice-Líder';
+                    } else if (indexGeral === 2 && piloto.pontos > 0) {
+                        statusBadge.className = 'status-badge status-terceiro';
+                        statusBadge.innerText = '🥉 3º Lugar';
+                    } else {
+                        statusBadge.style.display = 'none';
+                    }
+                } else {
+                    statusBadge.className = 'status-badge status-disputar';
+                    statusBadge.innerText = 'A disputar';
+                }
+                
+                if (infoExtra.nascimento) {
+                    const idade = calcularIdade(infoExtra.nascimento);
+                    const divIdade = document.getElementById('piloto-idade');
+                    divIdade.style.display = 'flex';
+                    divIdade.innerHTML = `🎂 <strong>${idade} anos</strong>`;
+                }
+                
+                let caminhoFoto = piloto.foto.replace('../', '').replace(/^\//, '');
+                document.getElementById('piloto-foto').src = caminhoFoto;
+                
+                document.getElementById('piloto-pontos').innerText = piloto.pontos;
+                document.getElementById('piloto-posicao').innerText = `${indexGeral + 1}º`;
+                document.getElementById('piloto-vitorias').innerText = piloto.vitorias;
+                document.getElementById('piloto-podios').innerText = piloto.podios;
+                document.getElementById('piloto-poles').innerText = piloto.poles;
+                document.getElementById('piloto-vr').innerText = piloto.vr;
+
+                const h1 = formatarHistoricoEtapa(piloto.e1_pos, piloto.e1_pts);
+                const h2 = formatarHistoricoEtapa(piloto.e2_pos, piloto.e2_pts);
+                const h3 = formatarHistoricoEtapa(piloto.e3_pos, piloto.e3_pts);
+
+                const historicoTbody = document.getElementById('piloto-historico');
+                historicoTbody.innerHTML = `
+                    <tr>
+                        <td>1ª Etapa</td>
+                        <td>30/08/2026</td>
+                        <td>Betim (09h50)</td>
+                        <td>${h1.pos}</td>
+                        <td><strong>${h1.pts}</strong></td>
+                    </tr>
+                    <tr>
+                        <td>2ª Etapa</td>
+                        <td>15/11/2026</td>
+                        <td>RBC Racing (15h50)</td>
+                        <td>${h2.pos}</td>
+                        <td><strong>${h2.pts}</strong></td>
+                    </tr>
+                    <tr>
+                        <td>3ª Etapa (Final)</td>
+                        <td>06/12/2026</td>
+                        <td>A Definir</td>
+                        <td>${h3.pos}</td>
+                        <td><strong>${h3.pts}</strong></td>
+                    </tr>
+                `;
+
+            } catch (error) {
+                console.error("Erro ao carregar perfil:", error);
+            }
+        }
+
+        carregarPerfil();
+    </script>
+</body>
+</html>
