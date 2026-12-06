@@ -314,6 +314,10 @@
             return match ? parseInt(match[0], 10) : null;
         }
 
+        function toNum(v) {
+            return parseFloat(String(v || '0').replace(',', '.')) || 0;
+        }
+
         function calcularIdade(dataString) {
             if (!dataString) return '';
             const parts = dataString.split('/');
@@ -340,7 +344,7 @@
             const posTexto = num ? `${num}º Lugar` : posRaw;
             return {
                 pos: `${posTexto} ${badges}`,
-                pts: `${ptsRaw || 0} pts`
+                pts: `${toNum(ptsRaw)} pts`
             };
         }
 
@@ -348,8 +352,7 @@
             try {
                 const response = await fetch(CSV_URL + '&_t=' + new Date().getTime());
                 const data = await response.text();
-                const lines = data.trim().split(/?
-/).filter(l => l.trim().length > 0);
+                const lines = data.trim().split(/\r?\n/).filter(l => l.trim().length > 0);
                 
                 lines.shift();
                 
@@ -377,7 +380,7 @@
                     else if (row[6] && row[6] !== '-') ultimaEtapa = e2_raw.toUpperCase();
                     else if (row[4] && row[4] !== '-') ultimaEtapa = e1_raw.toUpperCase();
 
-                    const ptsTotal = (parseFloat(row[5]) || 0) + (parseFloat(row[7]) || 0) + (parseFloat(row[9]) || 0);
+                    const ptsTotal = toNum(row[5]) + toNum(row[7]) + toNum(row[9]);
 
                     return {
                         id: row[0] || '',

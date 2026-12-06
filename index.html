@@ -166,7 +166,6 @@
             border-radius: 2px;
         }
 
-        /* PÓDIO FINAL DO CAMPEONATO */
         .podium-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -383,11 +382,9 @@
         </div>
     </section>
 
-    <!-- PÓDIO OFICIAL DO CAMPEONATO -->
     <section id="podio" class="container" style="padding-bottom: 1rem;">
         <h2 class="section-title">Pódio Oficial — Temporada 2026</h2>
         <div class="podium-grid" id="podium-container">
-            <!-- Vice-Campeão -->
             <div class="podium-card podium-vice">
                 <div class="podium-crown">🥈</div>
                 <span class="podium-title-tag tag-vice">Vice-Campeão</span>
@@ -396,16 +393,14 @@
                 <div class="podium-meta">3 pódios • 100% de presença</div>
             </div>
 
-            <!-- Campeão -->
             <div class="podium-card podium-champion">
                 <div class="podium-crown">🏆</div>
                 <span class="podium-title-tag tag-champ">Campeão Fórmula 0 BH</span>
                 <a href="perfil.html?id=joao-rezende" class="podium-name">João Victor Rezende Silva</a>
-                <div class="podium-pts pts-champ">66 pts</div>
-                <div class="podium-meta">1 vitória • 2 pódios • 2 poles • 1 VR</div>
+                <div class="podium-pts pts-champ">67.5 pts</div>
+                <div class="podium-meta">1 vitória • 2 pódios • 3 poles • 1 VR</div>
             </div>
 
-            <!-- 3º Lugar -->
             <div class="podium-card podium-third">
                 <div class="podium-crown">🥉</div>
                 <span class="podium-title-tag tag-third">3º Lugar Geral</span>
@@ -438,7 +433,6 @@
     <section id="etapas" class="container">
         <h2 class="section-title">Calendário Oficial</h2>
         <div class="calendar-grid">
-            <!-- ETAPA 1 -->
             <div class="card">
                 <div>
                     <span class="badge">ETAPA 1 • CONCLUÍDA</span>
@@ -450,7 +444,6 @@
                 <a href="betim1.html" class="btn-card">🏆 Ver Resultados</a>
             </div>
 
-            <!-- ETAPA 2 -->
             <div class="card">
                 <div>
                     <span class="badge">ETAPA 2 • CONCLUÍDA</span>
@@ -462,7 +455,6 @@
                 <a href="vespasiano2.html" class="btn-card">🏆 Ver Resultados</a>
             </div>
 
-            <!-- ETAPA 3 -->
             <div class="card final">
                 <div>
                     <span class="badge" style="background-color: var(--gold); color: #000;">GRANDE FINAL (1.5x) • CONCLUÍDA</span>
@@ -590,12 +582,15 @@
             return match ? parseInt(match[0], 10) : null;
         }
 
+        function toNum(v) {
+            return parseFloat(String(v || '0').replace(',', '.')) || 0;
+        }
+
         async function carregarPilotos() {
             try {
                 const response = await fetch(CSV_URL + '&_t=' + new Date().getTime());
                 const data = await response.text();
-                const lines = data.trim().split(/?
-/).filter(l => l.trim().length > 0);
+                const lines = data.trim().split(/\r?\n/).filter(l => l.trim().length > 0);
                 
                 lines.shift();
                 
@@ -621,7 +616,7 @@
                     else if (row[6] && row[6] !== '-') ultimaEtapa = e2_raw;
                     else if (row[4] && row[4] !== '-') ultimaEtapa = e1_raw;
 
-                    const ptsTotal = (parseFloat(row[5]) || 0) + (parseFloat(row[7]) || 0) + (parseFloat(row[9]) || 0);
+                    const ptsTotal = toNum(row[5]) + toNum(row[7]) + toNum(row[9]);
 
                     return {
                         id: row[0] || '',
@@ -642,8 +637,6 @@
                     if (a.e3Pos !== b.e3Pos) return a.e3Pos - b.e3Pos;
                     return a.nome.localeCompare(b.nome);
                 });
-
-                const campeonatoEncerrado = pilotos.some(p => p.ultimaEtapa !== '' && p.ultimaEtapa !== '-');
 
                 const tbody = document.getElementById('pilotos-tbody');
                 tbody.innerHTML = '';
